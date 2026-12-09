@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>私のブログとポートフォリオ</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./script.js" defer></script>
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="logo">👨‍💻 私のブログ</div>
+      <div class="menu">
+        <button class="active" data-page="home" onclick="showPage(this.dataset.page)">ホーム</button>
+        <button data-page="blog" onclick="showPage(this.dataset.page)">ブログ</button>
+        <button data-page="projects" onclick="showPage(this.dataset.page)">作品</button>
+        <button data-page="about" onclick="showPage(this.dataset.page)">自己紹介</button>
+        
+        <button id="themeBtn" onclick="changeTheme()">🌙 夜モード</button>
+      </div>
+    </nav>
+    
+  </header>
+ 
+ 
+</section>
+  <main>
+     <div>
+      <h4>
+        "専門学校のWebエンジニア科で2年間学んだことを紹介するために、このサイトを卒業制作で作りました。データはネットで調べて作成しました。"
+      </h4>
+    </div>
+    <section id="home" class="page active">
+      <div class="card hero">
+        <span class="badge">👋 私のブログへようこそ！</span>
+        <h1>こんにちは！<br>私の好きなことを紹介します。</h1>
+        <p>このブログでは、プログラミング、旅行、食べ物、ゲームについて書いています。私が勉強したことや、毎日の生活で見つけたことを紹介します。</p>
+        <div>
+          <span class="tag">💻 プログラミング</span>
+          <span class="tag">✈️ 旅行</span>
+          <span class="tag">🍜 食べ物</span>
+          <span class="tag">🎮 ゲーム</span>
+        </div>
+        <br>
+        <button class="btn" onclick="showPage('blog')">📖 記事を読む</button>
+        <button class="btn" onclick="showPage('projects')">📂 作品を見る</button>
+      </div>
+
+      <div class="grid">
+        <div class="card stat">
+          <strong id="totalPosts">0</strong>
+          <p>記事の数</p>
+        </div>
+        <div class="card stat">
+          <strong id="totalSaved">0</strong>
+          <p>保存した記事</p>
+        </div>
+    
+
+        <div class="card stat">
+          <strong id="totalLikes">0</strong>
+          <p>いいねの数</p>
+        </div>
+      </div>
+
+      <h2>📝 新しい記事</h2>
+      <div id="recentPosts" class="grid"></div>
+    </section>
+
+    <section id="blog" class="page">
+      <h1>📖ブログ</h1>
+      <p>旅行やITについて、いろいろな記事を書いています。</p>
+      <button class="btn" onclick="toggleForm()">＋ 新しい記事を書く</button>
+      <button class="btn" onclick="backupData()">💾 データを保存</button>
+
+      <div id="postFormBox" class="card" hidden>
+        <h2>新しい記事を書く</h2>
+        <form id="postForm">
+          <label for="postTitle">記事のタイトル</label>
+          <input id="postTitle" placeholder="例：京都へ旅行に行きました" required>
+
+          <label for="postCategory">カテゴリー</label>
+          <select id="postCategory">
+            <option value="Travel">旅行</option>
+            <option value="Food">食べ物</option>
+            <option value="Gaming">ゲーム</option>
+            <option value="Technology">IT・技術</option>
+            <option value="React">React</option>
+            <option value="JavaScript">JavaScript</option>
+            <option value="CSS/Design">デザイン</option>
+          </select>
+
+          <label for="postImage">写真のURL（任意）</label>
+<input id="postImage" type="url" placeholder="https://...">
+
+<label for="postImageFile">または、写真を選ぶ（任意）</label>
+<input
+  id="postImageFile"
+  type="file"
+  accept="image/jpeg,image/png,image/webp"
+  aria-describedby="postImageHelp"
+>
+<p id="postImageHelp">
+</p>
+
+        
+
+          <label for="postTags">タグ（コンマで分けてください）</label>
+          <input id="postTags" placeholder="旅行,日本,東京">
+
+          <label for="postExcerpt">短い説明</label>
+          <input id="postExcerpt" placeholder="記事について短く書いてください" required>
+
+          <label for="postContent">記事の内容</label>
+          <textarea id="postContent" rows="7" placeholder="ここに記事を書いてください。" required></textarea>
+          <p id="wordCounter">0文字</p>
+
+          <label>
+            <input id="postPinned" type="checkbox">
+            📌 この記事を上に表示する
+          </label>
+          <br>
+          <button class="btn" type="submit">記事を公開する</button>
+          <button class="btn" type="button" onclick="toggleForm()">キャンセル</button>
+        </form>
+      </div>
+
+      <div class="controls">
+        <input id="searchInput" placeholder="🔍 記事やタグを探す">
+
+        <select id="categoryFilter">
+          <option value="All">すべて</option>
+          <option value="Travel">旅行</option>
+          <option value="Food">食べ物</option>
+          <option value="Gaming">ゲーム</option>
+          <option value="Technology">IT・技術</option>
+          <option value="React">React</option>
+          <option value="JavaScript">JavaScript</option>
+          <option value="CSS/Design">デザイン</option>
+        </select>
+
+        <select id="sortSelect">
+          <option value="newest">新しい順</option>
+          <option value="oldest">古い順</option>
+          <option value="likes">いいねが多い順</option>
+        </select>
+
+        <button id="savedBtn" class="btn" onclick="toggleSaved()">🔖 保存した記事だけ</button>
+      </div>
+
+      <div id="blogPosts" class="grid"></div>
+    </section>
+
+    <section id="projects" class="page">
+      <h1>💻 私の作品</h1>
+      <p>私が勉強しながら作ったウェブサイトを紹介します。</p>
+
+      <div class="grid">
+        <div class="card">
+          <span class="badge">ウェブサイト</span>
+          <h2>ブログとポートフォリオ</h2>
+          <p>HTML、CSS、JavaScriptを使って作りました。記事を書いたり、保存したりできます。コメントを書くこともできます。</p>
+          <p>使用した技術：HTML / CSS / JavaScript</p>
+          <button class="btn" onclick="showPage('blog')">作品を見る</button>
+        </div>
+
+        <div class="card">
+          <span class="badge">React</span>
+          <h2>UIコンポーネント</h2>
+          <p>Reactを使って、ボタンやカードなどを作りました。使いやすいデザインを勉強しています。</p>
+          <p>使用した技術：React / CSS</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- <section id="about" class="page">
+
+      <div class="card hero">
+        <h1>👋 自己紹介</h1>
+        <p>私はウェブ開発に興味があります。今、HTML、CSS、JavaScript、Reactなどを勉強しています。</p>
+        <p>新しい技術を勉強することが好きです。将来は日本でITエンジニアとして働きたいです。使いやすくて、きれいなウェブサイトを作れるようになりたいです。</p>
+
+        <h3>私の好きなこと</h3>
+        <span class="tag">💻 プログラミング</span>
+        <span class="tag">✈️ 旅行</span>
+        <span class="tag">📚 勉強</span>
+        <span class="tag">🍜 食べ物</span>
+
+        <h3>勉強している技術</h3>
+        <span class="tag">HTML</span>
+        <span class="tag">CSS</span>
+        <span class="tag">JavaScript</span>
+        <span class="tag">React</span>
+      </div>
+    </section> -->
+
+
+    <section id="about" class="page">
+  <div class="card hero">
+    <h1>👋 自己紹介</h1>
+
+    <p>
+      はじめまして。ネパール出身で、現在は日本の専門学校でWeb開発を学んでいます。
+      ネパールの大学では、コンピュータサイエンスと情報技術（CSIT）を専攻しました。
+    </p>
+
+    <h2>インターンシップ経験</h2>
+    <p>
+      中古車の売買を行う会社で、Reactを使ったフロントエンド開発の
+      インターンシップを経験しました。
+    </p>
+
+    <h2>卒業制作</h2>
+    <p>
+      学んだことを形にするために、HTML・CSS・JavaScriptを使って
+      このブログとポートフォリオを作りました。
+      ブログでは、記事を検索したり、気に入った記事を保存したりできます。
+    </p>
+
+    <h2>学んでいる技術</h2>
+    <span class="tag">HTML</span>
+    <span class="tag">CSS</span>
+    <span class="tag">JavaScript</span>
+    <span class="tag">React</span>
+
+    <!-- <h2>自分の強みと将来の目標</h2>
+    <p>
+      私の強みは、難しいことがあっても諦めずに取り組むことです。
+      将来は日本でWebエンジニアとして働きながら技術を磨き、
+      使う人にとって分かりやすく、使いやすいWebサイトを作りたいです。
+    </p> -->
+  </div>
+</section>
+  </main>
+
+  <div id="articleModal" class="modal">
+    <div class="modal-box">
+      <button class="btn" onclick="closeArticle()">✕ 閉じる</button>
+      <div id="articleDetails"></div>
+      <hr>
+      <button class="btn" onclick="likeArticle()">❤️ いいね <span id="modalLikes">0</span></button>
+      <button class="btn" onclick="shareArticle()">🔗 記事をシェア</button>
+
+      <h3>💬 コメント</h3>
+      <div id="commentsList"></div>
+      <form id="commentForm">
+        <label for="commentName">名前</label>
+        <input id="commentName" placeholder="名前を書いてください" required>
+        <label for="commentText">コメント</label>
+        <textarea id="commentText" rows="3" placeholder="コメントを書いてください" required></textarea>
+        <button class="btn" type="submit">コメントを送る</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="notice"></div>
+</body>
+</html>
